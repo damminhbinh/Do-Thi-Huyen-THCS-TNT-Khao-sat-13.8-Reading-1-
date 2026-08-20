@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The History of Perfumery - Academic Reading</title>
+  
+  <!-- Google Fonts: Cinzel, Lora, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-warm: #f4efe6;
+      --card-bg: #faf8f5;
+      --card-inner: #ffffff;
+      --border-color: #e4dcd0;
+      --text-main: #2b2621;
+      --text-muted: #6b635b;
+      --accent-brown: #8c4a27;
+      --accent-orange: #c2410c;
+      --accent-blue: #1e3a8a;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --shadow-sm: 0 2px 8px rgba(43, 38, 33, 0.05);
+      --shadow-md: 0 8px 24px rgba(43, 38, 33, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    /* Header Bar */
+    .top-meta-bar {
+      max-width: 1360px;
+      margin: 0 auto 16px;
+      padding: 10px 18px;
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-brown);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .main-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Column - Reading Text */
+    .reading-col {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .passage-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.85rem;
+      color: #1a1614;
+      margin-bottom: 6px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .passage-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--accent-brown);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .reading-content {
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
+      color: #332d27;
+      line-height: 1.85;
+      text-align: justify;
+    }
+
+    .para-block {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .para-tag {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent-brown);
+      margin-right: 6px;
+      display: inline-block;
+    }
+
+    /* Academic Highlight Clickable */
+    .vocab-term {
+      border-bottom: 1.5px dotted var(--accent-orange);
+      color: #1f1b18;
+      cursor: pointer;
+      font-weight: 500;
+      padding: 0 1px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-term:hover {
+      background-color: #ffedd5;
+      color: var(--accent-orange);
+      border-bottom-style: solid;
+    }
+
+    /* Right Column - Questions */
+    .quiz-col {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    /* Sticky Score Banner */
+    .sticky-score-card {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      background: var(--card-inner);
+      border: 2px solid var(--accent-brown);
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .score-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .score-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1a1614;
+    }
+
+    /* Questions Styling */
+    .question-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1f1c19;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      background-color: #fff;
+    }
+
+    .option-item:hover {
+      background-color: #faf5ee;
+      border-color: #d1c5b4;
+    }
+
+    .option-item input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--accent-brown);
+      cursor: pointer;
+    }
+
+    .option-item.correct-ans {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      font-weight: 600;
+    }
+
+    .option-item.wrong-ans {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .explanation-box.active {
+      display: block;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-quote {
+      font-style: italic;
+      color: #3b4252;
+      background: rgba(255,255,255,0.7);
+      padding: 6px 10px;
+      border-left: 3px solid #3b82f6;
+      border-radius: 3px;
+      margin: 6px 0 8px;
+    }
+
+    /* Action Buttons */
+    .quiz-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .btn-submit {
+      background-color: var(--accent-brown);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(140, 74, 39, 0.25);
+    }
+
+    .btn-submit:hover {
+      background-color: #6e371a;
+    }
+
+    .btn-reset {
+      background-color: #e5dec9;
+      color: #443c33;
+    }
+
+    .btn-reset:hover {
+      background-color: #d6ccb4;
+    }
+
+    /* Vocab Table */
+    .vocab-table-container {
+      margin-top: 36px;
+      border-top: 2px solid var(--border-color);
+      padding-top: 24px;
+    }
+
+    .vocab-table-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--accent-brown);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-inner);
+      font-size: 0.9rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-table th, .vocab-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .vocab-table th {
+      background: #f0e8dc;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: #3b322a;
+    }
+
+    .vocab-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .audio-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--accent-orange);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Interactive Popup */
+    .vocab-popup {
+      position: absolute;
+      z-index: 1000;
+      width: 320px;
+      background: #ffffff;
+      border: 1px solid #d4c5b3;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f0e6d8;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .popup-word-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .popup-word {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+      font-family: 'Cinzel', serif;
+    }
+
+    .popup-pos {
+      background: #fbeee7;
+      color: var(--accent-orange);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .popup-close {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: #999;
+      line-height: 1;
+    }
+
+    .popup-close:hover {
+      color: #333;
+    }
+
+    .popup-ipa {
+      font-size: 0.85rem;
+      color: #78716c;
+      margin-bottom: 8px;
+    }
+
+    .popup-meaning {
+      font-size: 0.95rem;
+      color: #1f1b18;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .popup-syn {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .popup-quote {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: #6b7280;
+      background: #faf7f2;
+      padding: 6px 8px;
+      border-left: 2.5px solid var(--accent-brown);
+      border-radius: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .reading-col, .quiz-col {
+        padding: 20px 16px;
+      }
+      .sticky-score-card {
+        top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Metadata Bar -->
+  <div class="top-meta-bar">
+    <span>🏛️ Đỗ Thị Huyền — THCS Thân Nhân Trung (0982036952)</span>
+    <span>Academic Reading Practice</span>
+  </div>
+
+  <div class="main-container">
+    <!-- LEFT COLUMN: Reading Text & Vocabulary Table -->
+    <div class="reading-col">
+      <h1 class="passage-title">The History of Perfumery</h1>
+      <div class="passage-subtitle">Academic Reading Comprehension & Vocabulary</div>
+
+      <div class="reading-content">
+        <p class="para-block">
+          <span class="para-tag">[A]</span>
+          The craft of <span class="vocab-term" data-key="perfumery">perfumery</span> has an ancient and global heritage. The art flourished in Ancient Rome, where the emperors were said to bathe in scent. After the fall of Rome, much of the knowledge was lost, but survived in Islamic civilizations in the Middle Ages. Arab and Persian pharmacists developed <span class="vocab-term" data-key="essential-oils">essential oils</span> from the <span class="vocab-term" data-key="aromatic">aromatic</span> plants of the Indian peninsula. They developed the processes of <span class="vocab-term" data-key="distillation">distillation</span> and suspension in alcohol, which allowed for smaller amounts of raw materials to be used than in the ancient process, by which flower petals were soaked in warm oil. This knowledge was carried back to European monasteries during the Crusades.
+        </p>
+
+        <p class="para-block">
+          <span class="para-tag">[B]</span>
+          At first, the use of fragrances was primarily associated with healing. Aromatic alcoholic waters were <span class="vocab-term" data-key="ingested">ingested</span> as well as used externally. Fragrances were used to purify the air, both for spiritual and health purposes. During the Black Death, the bubonic plague was thought to have resulted from a bad odour which could be <span class="vocab-term" data-key="averted">averted</span> by inhaling pleasant fragrances such as cinnamon. The Black Death led to an <span class="vocab-term" data-key="aversion">aversion</span> to using water for washing, and so perfume was commonly used as a cleaning agent.
+        </p>
+
+        <p class="para-block">
+          <span class="para-tag">[C]</span>
+          Later on, the craft of perfume re-entered Europe, and was centred in Venice, chiefly because it was an important trade route and a centre for glass-making. Having such materials at hand was essential for the distillation process. In the late seventeenth century, trade soared in France, when Louis XIV brought in policies of <span class="vocab-term" data-key="protectionism">protectionism</span> and <span class="vocab-term" data-key="patronage">patronage</span> which stimulated the purchase of luxury goods. Here, perfumery was the preserve of glove makers. The link arose since the tanning of leather required <span class="vocab-term" data-key="putrid">putrid</span> substances. Consequently, the gloves were scented before they were sold and worn. A glove and perfume makers’ guild had existed here since 1190. Entering it required 7 years of formal training under a master perfumer.
+        </p>
+
+        <p class="para-block">
+          <span class="para-tag">[D]</span>
+          The trade in perfume flourished during the reign of Louis XV, as the master glove and-perfume makers, particularly those trading in Paris, received patronage from the royal court, where it is said that a different perfume was used each week. The perfumers <span class="vocab-term" data-key="diversified">diversified</span> into other cosmetics including soaps, powders, white face paints and hair dyes. They were not the sole sellers of beauty products. Mercers, spicers, vinegar-makers and wig-makers were all cashing in on the popularity of perfumed products. Even simple shopkeepers were coming up with their own concoctions to sell.
+        </p>
+
+        <p class="para-block">
+          <span class="para-tag">[E]</span>
+          During the eighteenth century, more modern, capitalist perfume industry began to emerge, particularly in Britain where there was a flourishing consumer society. In France, the revolution initially disrupted the perfume trade due to its association with aristocracy, however, it regained momentum later as a wider range of markets were sought both in the domestic and overseas markets. The guild system was abolished in 1791, allowing new high-end perfumery shops to open in Paris. Perfume became less associated with health in 1810 with a Napoleonic <span class="vocab-term" data-key="ordinance">ordinance</span> which required perfumers to declare the ingredients of all products for internal consumption. Unwilling to <span class="vocab-term" data-key="divulge">divulge</span> their secrets, traders concentrated on products for external use. Napoleon affected the industry in other ways too. With French ports <span class="vocab-term" data-key="blockaded">blockaded</span> by the British during the Napoleonic wars, the London perfumers were able to dominate the markets for some time.
+        </p>
+
+        <p class="para-block">
+          <span class="para-tag">[F]</span>
+          One of the significant changes in the nineteenth century was the idea of branding. Until then, trademarks had had little significance in the perfumery where goods were consumed locally, although they had a long history in other industries. One of the pioneers in this field was Rimmel who was nationalized as a British citizen in 1857. He took advantage of the spread of railroads to reach customers in wider markets. To do this, he built a brand which conveyed prestige and quality, and were worth paying a premium for. He recognised the role of design in enhancing the value of his products, hiring a French lithographer to create the labels for his perfume bottles.
+        </p>
+
+        <p class="para-block">
+          <span class="para-tag">[G]</span>
+          Luxury fragrances were strongly associated with the affluent and prestigious cities of London and Paris. Perfumers elsewhere tended to supply cheaper products and knock-offs of the London and Paris brands. The United States perfume industry, which developed around the docks in New York where French oils were being imported, began in this way. Many American firms were founded by immigrants, such as William Colgate, who arrived in 1806. At this time, Colgate was chiefly known as a perfumery. Its Cashmere Bouquet brand had 625 perfume varieties in the early 20th century.
+        </p>
+      </div>
+
+      <!-- Vocabulary Summary Table -->
+      <div class="vocab-table-container">
+        <h3 class="vocab-table-title">📚 Academic Vocabulary Table</h3>
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>📖 Word</th>
+              <th>🔊 IPA</th>
+              <th>🇻🇳 Meaning</th>
+              <th>🔁 Synonym(s)</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body">
+            <!-- Dynamically injected or static rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Questions & Score -->
+    <div class="quiz-col">
+      <!-- Sticky Reading Score -->
+      <div class="sticky-score-card">
+        <span class="score-title">READING SCORE</span>
+        <span class="score-value" id="score-display">0 / 10</span>
+      </div>
+
+      <form id="quiz-form">
+        <!-- Question 1 -->
+        <div class="question-card" data-qindex="1">
+          <div class="question-title"><strong>Question 1:</strong> The purpose of the text is to _____________.</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q1" value="A"> A. compare the perfumes from different countries</label>
+            <label class="option-item"><input type="radio" name="q1" value="B"> B. describe the history of perfume making</label>
+            <label class="option-item"><input type="radio" name="q1" value="C"> C. describe the problems faced by perfumers</label>
+            <label class="option-item"><input type="radio" name="q1" value="D"> D. explain the different uses of perfume over time</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">Xuyên suốt bài đọc từ Cổ đại (Ancient Rome), Trung Cổ (Islamic / Crusades), Thế kỷ 17-18 (Venice, Pháp, Anh), đến Thế kỷ 19-20 (Rimmel, Colgate tại Mỹ).</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Bài viết được tổ chức theo trình tự thời gian (chronological order) từ thời cổ đại đến thế kỷ 20 nhằm tái hiện lịch sử hình thành và phát triển của kỹ nghệ làm nước hoa.</div>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card" data-qindex="2">
+          <div class="question-title"><strong>Question 2:</strong> Which of the following is NOT true about perfume making in Islamic countries?</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q2" value="A"> A. They created perfume by soaking flower petals in oil.</label>
+            <label class="option-item"><input type="radio" name="q2" value="B"> B. They dominated perfume making after the fall of the Roman Empire.</label>
+            <label class="option-item"><input type="radio" name="q2" value="C"> C. They took raw materials for their perfumes from India.</label>
+            <label class="option-item"><input type="radio" name="q2" value="D"> D. They created a technique which required fewer plant materials.</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"...than in the ancient process, by which flower petals were soaked in warm oil."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Phương pháp "ngâm cánh hoa trong dầu ấm" là quy trình cổ xưa (ancient process), còn các dược sĩ Hồi giáo đã phát triển kỹ thuật chưng cất và hòa tan trong cồn tiên tiến hơn. Do đó phương án A sai về mặt sự thật lịch sử.</div>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card" data-qindex="3">
+          <div class="question-title"><strong>Question 3:</strong> Why does the writer include this sentence in paragraph 2?<br><em>"During the Black Death, the bubonic plague was thought to have resulted from a bad odour which could be averted by inhaling pleasant fragrances such as cinnamon."</em></div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q3" value="A"> A. To explain why washing was not popular during the Black Death.</label>
+            <label class="option-item"><input type="radio" name="q3" value="B"> B. To show how improper use of perfume caused widespread disease.</label>
+            <label class="option-item"><input type="radio" name="q3" value="C"> C. To illustrate how perfumes used to be ingested to treat disease.</label>
+            <label class="option-item"><input type="radio" name="q3" value="D"> D. To give an example of how fragrances were used for health purposes.</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"At first, the use of fragrances was primarily associated with healing... Fragrances were used to purify the air, both for spiritual and health purposes."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Đoạn văn mở đầu bằng luận điểm "nước hoa ban đầu dùng để chữa bệnh và bảo vệ sức khỏe". Chi tiết về đại dịch Cái Chết Đen đóng vai trò là ví dụ minh chứng cụ thể cho luận điểm đó.</div>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card" data-qindex="4">
+          <div class="question-title"><strong>Question 4:</strong> What does "putrid" mean in paragraph 3?</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q4" value="A"> A. bad-smelling</label>
+            <label class="option-item"><input type="radio" name="q4" value="B"> B. softening</label>
+            <label class="option-item"><input type="radio" name="q4" value="C"> C. fragrant</label>
+            <label class="option-item"><input type="radio" name="q4" value="D"> D. numerous</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"The link arose since the tanning of leather required putrid substances. Consequently, the gloves were scented before they were sold and worn."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>"Putrid" nghĩa là hôi thối, ô uế (quá trình thuộc da sinh ra mùi hôi khó chịu nên người ta phải ướp hương thơm vào găng tay).</div>
+          </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card" data-qindex="5">
+          <div class="question-title"><strong>Question 5:</strong> Why did the perfume industry develop in Paris?</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q5" value="A"> A. Because it was an important trade route.</label>
+            <label class="option-item"><input type="radio" name="q5" value="B"> B. Because of the rise in the glove-making industry.</label>
+            <label class="option-item"><input type="radio" name="q5" value="C"> C. Because of the introduction of new trade laws.</label>
+            <label class="option-item"><input type="radio" name="q5" value="D"> D. Because of a new fashion in scented gloves.</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"In the late seventeenth century, trade soared in France, when Louis XIV brought in policies of protectionism and patronage which stimulated the purchase of luxury goods."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Chính sách bảo hộ mậu dịch và bảo trợ hoàng gia (chính sách thương mại mới) của vua Louis XIV đã kích thích mạnh mẽ việc tiêu thụ và phát triển ngành hàng xa xỉ phẩm này.</div>
+          </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card" data-qindex="6">
+          <div class="question-title"><strong>Question 6:</strong> Which of the following people most influenced the decline of perfumes as medicine?</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q6" value="A"> A. Louis XIV</label>
+            <label class="option-item"><input type="radio" name="q6" value="B"> B. Louis XV</label>
+            <label class="option-item"><input type="radio" name="q6" value="C"> C. Rimmel</label>
+            <label class="option-item"><input type="radio" name="q6" value="D"> D. Napoleon</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"Perfume became less associated with health in 1810 with a Napoleonic ordinance which required perfumers to declare the ingredients of all products for internal consumption."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Sắc lệnh năm 1810 của Napoleon buộc người làm nước hoa công khai công thức nếu bán để uống, khiến họ chuyển hẳn sang các sản phẩm xức ngoài da phục vụ làm đẹp thay vì y học.</div>
+          </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card" data-qindex="7">
+          <div class="question-title"><strong>Question 7:</strong> How did the French Revolution affect the Parisian perfume industry?</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q7" value="A"> A. The industry declined then rose again.</label>
+            <label class="option-item"><input type="radio" name="q7" value="B"> B. The industry collapsed and took a long time to recover.</label>
+            <label class="option-item"><input type="radio" name="q7" value="C"> C. The industry was greatly boosted.</label>
+            <label class="option-item"><input type="radio" name="q7" value="D"> D. The industry lost most of its overseas customers.</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"In France, the revolution initially disrupted the perfume trade... however, it regained momentum later as a wider range of markets were sought..."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Cách mạng Pháp ban đầu làm gián đoạn (declined) vì liên quan đến giới quý tộc, nhưng sau đó đã lấy lại đà phát triển (rose again) nhờ mở rộng thị trường.</div>
+          </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card" data-qindex="8">
+          <div class="question-title"><strong>Question 8:</strong> London came to lead the perfume industry because _____________.</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q8" value="A"> A. the French Revolution meant that there were fewer customers in France.</label>
+            <label class="option-item"><input type="radio" name="q8" value="B"> B. Napoleon’s new laws affected the profitability of perfume-making.</label>
+            <label class="option-item"><input type="radio" name="q8" value="C"> C. the production of perfume ceased during the Napoleonic wars.</label>
+            <label class="option-item"><input type="radio" name="q8" value="D"> D. the French were unable to export perfumes for a period of time.</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"With French ports blockaded by the British during the Napoleonic wars, the London perfumers were able to dominate the markets for some time."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Các cảng biển của Pháp bị hải quân Anh phong tỏa khiến Pháp không thể xuất khẩu nước hoa ra nước ngoài, tạo cơ hội cho London vươn lên dẫn đầu.</div>
+          </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card" data-qindex="9">
+          <div class="question-title"><strong>Question 9:</strong> What is implied about the New York perfume industry?</div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q9" value="A"> A. It was the fastest-growing perfume industry in the world at that time.</label>
+            <label class="option-item"><input type="radio" name="q9" value="B"> B. It was primarily developed by immigrants arriving from France.</label>
+            <label class="option-item"><input type="radio" name="q9" value="C"> C. It copied luxury fragrances and sold them cheaply.</label>
+            <label class="option-item"><input type="radio" name="q9" value="D"> D. There was a wider range of fragrances available here than elsewhere.</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"Perfumers elsewhere tended to supply cheaper products and knock-offs of the London and Paris brands. The United States perfume industry... began in this way."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Đoạn G chỉ ra rằng các nhà sản xuất ngoài London/Paris thường làm hàng giá rẻ và hàng nhái (knock-offs), và ngành nước hoa Mỹ khởi nguồn chính theo cách thức này.</div>
+          </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card" data-qindex="10">
+          <div class="question-title"><strong>Question 10:</strong> Which city is being described in this sentence?<br><em>“The perfume industry developed here because the city produced materials and equipment necessary for perfume production.”</em></div>
+          <div class="option-list">
+            <label class="option-item"><input type="radio" name="q10" value="A"> A. Paris</label>
+            <label class="option-item"><input type="radio" name="q10" value="B"> B. London</label>
+            <label class="option-item"><input type="radio" name="q10" value="C"> C. Venice</label>
+            <label class="option-item"><input type="radio" name="q10" value="D"> D. New York</label>
+          </div>
+          <div class="explanation-box">
+            <div class="exp-title">🎯 Dẫn chứng:</div>
+            <div class="exp-quote">"...centred in Venice, chiefly because it was an important trade route and a centre for glass-making. Having such materials at hand was essential for the distillation process."</div>
+            <div class="exp-title">💡 Giải thích chi tiết tiếng Việt:</div>
+            <div>Venice là trung tâm sản xuất thủy tinh (glass-making), cung cấp các vật dụng và bình ngưng cất cần thiết cho quá trình chưng cất nước hoa.</div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-submit" id="btn-submit">Chấm điểm</button>
+          <button type="button" class="btn btn-reset" id="btn-reset">Làm lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Vocab Popup Modal -->
+  <div id="vocab-popup" class="vocab-popup">
+    <div class="popup-header">
+      <div class="popup-word-group">
+        <span class="popup-word" id="popup-word">Word</span>
+        <span class="popup-pos" id="popup-pos">pos</span>
+        <button class="audio-btn" id="popup-audio-btn" title="Phát âm">🔊</button>
+      </div>
+      <button class="popup-close" id="popup-close">&times;</button>
+    </div>
+    <div class="popup-ipa" id="popup-ipa">/ipa/</div>
+    <div class="popup-meaning" id="popup-meaning">Nghĩa tiếng Việt</div>
+    <div class="popup-syn" id="popup-syn"><strong>Synonyms:</strong> <span>syn</span></div>
+    <div class="popup-quote" id="popup-quote">"Example quote from text"</div>
+  </div>
+
+  <script>
+    // 1. Vocabulary Database
+    const vocabData = {
+      "perfumery": {
+        word: "perfumery",
+        pos: "noun",
+        ipa: "/pəˈfjuː.mər.i/",
+        meaning: "Nghề làm nước hoa, kỹ nghệ chế tác nước hoa",
+        synonyms: "fragrance manufacture, perfume craft",
+        quote: "The craft of perfumery has an ancient and global heritage."
+      },
+      "essential-oils": {
+        word: "essential oils",
+        pos: "noun",
+        ipa: "/ɪˈsen.ʃəl ɔɪlz/",
+        meaning: "Tinh dầu nguyên chất",
+        synonyms: "plant extracts, aromatic essences",
+        quote: "Arab and Persian pharmacists developed essential oils from aromatic plants."
+      },
+      "aromatic": {
+        word: "aromatic",
+        pos: "adj",
+        ipa: "/ˌær.əˈmæt.ɪk/",
+        meaning: "Thơm ngát, có hương thơm dễ chịu",
+        synonyms: "fragrant, scented, perfumed",
+        quote: "...developed essential oils from the aromatic plants of the Indian peninsula."
+      },
+      "distillation": {
+        word: "distillation",
+        pos: "noun",
+        ipa: "/ˌdɪs.tɪˈleɪ.ʃən/",
+        meaning: "Quá trình chưng cất",
+        synonyms: "refinement, extraction, purification",
+        quote: "They developed the processes of distillation and suspension in alcohol..."
+      },
+      "ingested": {
+        word: "ingest",
+        pos: "verb",
+        ipa: "/ɪnˈdʒest/",
+        meaning: "Ăn/Uống vào cơ thể",
+        synonyms: "swallow, consume, take in",
+        quote: "Aromatic alcoholic waters were ingested as well as used externally."
+      },
+      "averted": {
+        word: "avert",
+        pos: "verb",
+        ipa: "/əˈvɜːt/",
+        meaning: "Ngăn ngừa, phòng tránh hiểm họa",
+        synonyms: "prevent, ward off, avoid",
+        quote: "...resulted from a bad odour which could be averted by inhaling pleasant fragrances..."
+      },
+      "aversion": {
+        word: "aversion",
+        pos: "noun",
+        ipa: "/əˈvɜː.ʃən/",
+        meaning: "Sự ác cảm, né tránh không muốn làm gì",
+        synonyms: "dislike, distaste, reluctance",
+        quote: "The Black Death led to an aversion to using water for washing..."
+      },
+      "protectionism": {
+        word: "protectionism",
+        pos: "noun",
+        ipa: "/prəˈtek.ʃən.ɪ.zəm/",
+        meaning: "Chủ nghĩa bảo hộ mậu dịch/thương mại",
+        synonyms: "trade barriers, tariff protection",
+        quote: "...when Louis XIV brought in policies of protectionism and patronage..."
+      },
+      "patronage": {
+        word: "patronage",
+        pos: "noun",
+        ipa: "/ˈpæt.rə.nɪdʒ/",
+        meaning: "Sự bảo trợ, nâng đỡ của hoàng gia/giới quyền quý",
+        synonyms: "sponsorship, backing, funding",
+        quote: "...received patronage from the royal court, where a different perfume was used..."
+      },
+      "putrid": {
+        word: "putrid",
+        pos: "adj",
+        ipa: "/ˈpjuː.trɪd/",
+        meaning: "Thối rữa, có mùi ô uế",
+        synonyms: "foul-smelling, decaying, rotten",
+        quote: "The link arose since the tanning of leather required putrid substances."
+      },
+      "diversified": {
+        word: "diversify",
+        pos: "verb",
+        ipa: "/daɪˈvɜː.sɪ.faɪ/",
+        meaning: "Đa dạng hóa dòng sản phẩm",
+        synonyms: "expand, branch out, vary",
+        quote: "The perfumers diversified into other cosmetics including soaps, powders..."
+      },
+      "ordinance": {
+        word: "ordinance",
+        pos: "noun",
+        ipa: "/ˈɔː.dɪ.nəns/",
+        meaning: "Sắc lệnh, đạo luật ban hành",
+        synonyms: "decree, law, regulation, edict",
+        quote: "...in 1810 with a Napoleonic ordinance which required perfumers to declare the ingredients..."
+      },
+      "divulge": {
+        word: "divulge",
+        pos: "verb",
+        ipa: "/daɪˈvʌldʒ/",
+        meaning: "Tiết lộ bí mật/công thức",
+        synonyms: "reveal, disclose, make known",
+        quote: "Unwilling to divulge their secrets, traders concentrated on products for external use."
+      },
+      "blockaded": {
+        word: "blockade",
+        pos: "verb",
+        ipa: "/blɒkˈeɪd/",
+        meaning: "Phong tỏa, bao vây cảng biển",
+        synonyms: "barricade, obstruct, seal off",
+        quote: "With French ports blockaded by the British during the Napoleonic wars..."
+      }
+    };
+
+    // 2. Answer Key
+    const correctAnswers = {
+      q1: "B",
+      q2: "A",
+      q3: "D",
+      q4: "A",
+      q5: "C",
+      q6: "D",
+      q7: "A",
+      q8: "D",
+      q9: "C",
+      q10: "C"
+    };
+
+    // 3. Audio Speech Synthesis
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // 4. Render Vocabulary Table
+    const tableBody = document.getElementById('vocab-table-body');
+    Object.keys(vocabData).forEach(key => {
+      const item = vocabData[key];
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td><strong>${item.word}</strong> <span style="font-size:0.75rem; color:#8c4a27; font-weight:600;">(${item.pos})</span></td>
+        <td style="color:#6b7280;">${item.ipa} <button class="audio-btn" onclick="playAudio('${item.word}')">🔊</button></td>
+        <td>${item.meaning}</td>
+        <td style="color:#4b5563; font-style:italic;">${item.synonyms}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+
+    // 5. Popup Interaction Logic
+    const popup = document.getElementById('vocab-popup');
+    const popupWord = document.getElementById('popup-word');
+    const popupPos = document.getElementById('popup-pos');
+    const popupIpa = document.getElementById('popup-ipa');
+    const popupMeaning = document.getElementById('popup-meaning');
+    const popupSyn = document.querySelector('#popup-syn span');
+    const popupQuote = document.getElementById('popup-quote');
+    const popupClose = document.getElementById('popup-close');
+    const popupAudioBtn = document.getElementById('popup-audio-btn');
+
+    let currentPopupWord = '';
+
+    document.querySelectorAll('.vocab-term').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = el.getAttribute('data-key');
+        const data = vocabData[key];
+        if (!data) return;
+
+        currentPopupWord = data.word;
+        popupWord.textContent = data.word;
+        popupPos.textContent = data.pos;
+        popupIpa.textContent = data.ipa;
+        popupMeaning.textContent = data.meaning;
+        popupSyn.textContent = data.synonyms;
+        popupQuote.textContent = `"${data.quote}"`;
+
+        // Position popup near clicked word
+        const rect = el.getBoundingClientRect();
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+
+        popup.style.top = `${rect.bottom + scrollY + 8}px`;
+        let leftPos = rect.left + scrollX - 20;
+        if (leftPos + 330 > window.innerWidth) {
+          leftPos = window.innerWidth - 340;
+        }
+        popup.style.left = `${Math.max(10, leftPos)}px`;
+        popup.style.display = 'block';
+      });
+    });
+
+    popupAudioBtn.addEventListener('click', () => {
+      playAudio(currentPopupWord);
+    });
+
+    popupClose.addEventListener('click', () => {
+      popup.style.display = 'none';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!popup.contains(e.target) && !e.target.classList.contains('vocab-term')) {
+        popup.style.display = 'none';
+      }
+    });
+
+    // 6. Submit & Grade Logic
+    const btnSubmit = document.getElementById('btn-submit');
+    const btnReset = document.getElementById('btn-reset');
+    const scoreDisplay = document.getElementById('score-display');
+    const totalQuestions = Object.keys(correctAnswers).length;
+
+    btnSubmit.addEventListener('click', () => {
+      let score = 0;
+
+      for (let i = 1; i <= totalQuestions; i++) {
+        const qName = 'q' + i;
+        const card = document.querySelector(`.question-card[data-qindex="${i}"]`);
+        const options = card.querySelectorAll('.option-item');
+        const selected = card.querySelector(`input[name="${qName}"]:checked`);
+        const correctVal = correctAnswers[qName];
+        const expBox = card.querySelector('.explanation-box');
+
+        // Reset previous option states
+        options.forEach(opt => {
+          opt.classList.remove('correct-ans', 'wrong-ans');
+        });
+
+        // Color coding
+        options.forEach(opt => {
+          const radio = opt.querySelector('input');
+          if (radio.value === correctVal) {
+            opt.classList.add('correct-ans');
+          }
+        });
+
+        if (selected) {
+          if (selected.value === correctVal) {
+            score++;
+          } else {
+            selected.closest('.option-item').classList.add('wrong-ans');
+          }
+        }
+
+        // Show Explanation
+        expBox.classList.add('active');
+      }
+
+      // Update score display
+      scoreDisplay.textContent = `${score} / ${totalQuestions}`;
+      if (score >= 8) {
+        scoreDisplay.style.color = '#15803d';
+      } else if (score >= 5) {
+        scoreDisplay.style.color = '#c2410c';
+      } else {
+        scoreDisplay.style.color = '#b91c1c';
+      }
+    });
+
+    // 7. Reset Form Logic
+    btnReset.addEventListener('click', () => {
+      document.getElementById('quiz-form').reset();
+      document.querySelectorAll('.option-item').forEach(opt => {
+        opt.classList.remove('correct-ans', 'wrong-ans');
+      });
+      document.querySelectorAll('.explanation-box').forEach(box => {
+        box.classList.remove('active');
+      });
+      scoreDisplay.textContent = `0 / ${totalQuestions}`;
+      scoreDisplay.style.color = '#1a1614';
+      popup.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
